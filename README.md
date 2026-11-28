@@ -19,7 +19,7 @@ A solução utiliza uma base de conhecimento estruturada em **JSON**, combinada 
 HTML, CSS e JavaScript para oferecer pesquisa dinâmica, apresentação em cards e
 acesso rápido a informações técnicas.
 
-## English overview
+## English Overview
 
 An interactive technology knowledge base covering programming languages, their creators, and related technologies. The web interface brings these references together for exploration and lookup.
 
