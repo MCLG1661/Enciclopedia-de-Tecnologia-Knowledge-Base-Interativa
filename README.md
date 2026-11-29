@@ -265,16 +265,7 @@ cd Enciclopedia-de-Tecnologia-Knowledge-Base-Interativa
 
 3. Execute a aplicação
 
-Abra o arquivo:
-
-```text
-index.html
-```
-
-em seu navegador.
-
-Também é possível utilizar um servidor local, como o **Live Server**, durante o
-desenvolvimento.
+Sirva a pasta por HTTP com o **Live Server** do VS Code ou execute `python -m http.server 8000` se tiver Python 3. Com Python, acesse `http://localhost:8000/`. O servidor local permite carregar `data.json` com `fetch()`.
 
 ---
 
