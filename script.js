@@ -151,8 +151,6 @@ document.addEventListener("DOMContentLoaded", () => {
         const tipo = escaparHTML(item.tipo || "");
         const criador = escaparHTML(item.criador || "");
         const ano = escaparHTML(item.ano || "");
-        const imagem = escaparHTML(item.imagem_url || "");
-        const link = escaparHTML(item.link || "#");
 
         const rotuloCategoria =
             categoria === "Criador"
@@ -204,104 +202,71 @@ document.addEventListener("DOMContentLoaded", () => {
         // CARD
         // ----------------------------------------------------
 
-        return `
-            <article
-                class="${classeCategoria}"
-                data-categoria="${categoria}"
-            >
-
-                <div class="card-image-wrapper">
-
-                    ${
-                        imagem
-                            ? `
-                                <img
-                                    src="${imagem}"
-                                    alt="${
-                                        categoria === "Criador"
-                                            ? `Foto de ${nome}`
-                                            : `Logo de ${nome}`
-                                    }"
-                                    class="card-imagem"
-                                    loading="lazy"
-                                    onerror="tratarErroImagem(this, '${nome}')"
-                                >
-                            `
-                            : `
-                                <div class="image-fallback">
-                                    ${nome}
-                                </div>
-                            `
-                    }
-
-                </div>
-
-                <div class="card-conteudo">
-
-                    <span class="card-category">
-                        ${rotuloCategoria}
-                    </span>
-
-                    <h3 class="card-titulo">
-                        ${nome}
-                    </h3>
-
-                    ${
-                        meta
-                            ? `
-                                <p class="card-meta">
-                                    ${meta}
-                                </p>
-                            `
-                            : ""
-                    }
-
-                    <p class="card-descricao">
-                        ${descricao}
-                    </p>
-
-                    ${
-                        link !== "#"
-                            ? `
-                                <a
-                                    href="${link}"
-                                    target="_blank"
-                                    rel="noopener noreferrer"
-                                    class="card-link"
-                                >
-                                    Saiba mais →
-                                </a>
-                            `
-                            : ""
-                    }
-
-                </div>
-
-            </article>
+        const card = document.createElement("article");
+        card.className = classeCategoria;
+        card.dataset.categoria = categoria;
+        card.innerHTML = `
+            <div class="card-image-wrapper"></div>
+            <div class="card-conteudo">
+                <span class="card-category">${rotuloCategoria}</span>
+                <h3 class="card-titulo">${nome}</h3>
+                ${meta ? `<p class="card-meta">${meta}</p>` : ""}
+                <p class="card-descricao">${descricao}</p>
+            </div>
         `;
+
+        const wrapper = card.querySelector(".card-image-wrapper");
+        const nomeOriginal = item.nome || "Sem nome";
+        const imagem = obterUrlWeb(item.imagem_url);
+        if (imagem) {
+            const foto = document.createElement("img");
+            foto.alt = categoria === "Criador"
+                ? `Foto de ${nomeOriginal}`
+                : `Logo de ${nomeOriginal}`;
+            foto.className = "card-imagem";
+            foto.loading = "lazy";
+            foto.addEventListener("error", () => {
+                foto.replaceWith(criarImagemReserva(nomeOriginal));
+            }, { once: true });
+            wrapper.appendChild(foto);
+            foto.src = imagem;
+        } else {
+            wrapper.appendChild(criarImagemReserva(nomeOriginal));
+        }
+
+        const link = obterUrlWeb(item.link);
+        if (link) {
+            const referencia = document.createElement("a");
+            referencia.href = link;
+            referencia.target = "_blank";
+            referencia.rel = "noopener noreferrer";
+            referencia.className = "card-link";
+            referencia.textContent = "Saiba mais →";
+            card.querySelector(".card-conteudo").appendChild(referencia);
+        }
+
+        return card;
     }
 
+    function obterUrlWeb(valor) {
+        if (!valor || valor === "#") {
+            return null;
+        }
 
-    // ========================================================
-    // FALLBACK DE IMAGENS
-    // ========================================================
+        try {
+            const url = new URL(valor, document.baseURI);
+            return ["http:", "https:"].includes(url.protocol) ? url.href : null;
+        } catch {
+            return null;
+        }
+    }
 
-    window.tratarErroImagem = function (
-        imagem,
-        nome
-    ) {
-
-        const wrapper = imagem.parentElement;
-
-        imagem.remove();
-
+    function criarImagemReserva(nome) {
         const fallback = document.createElement("div");
-
         fallback.className = "image-fallback";
         fallback.textContent = nome;
-
-        wrapper.appendChild(fallback);
-    };
+        return fallback;
+    }
 
 
     // ========================================================
@@ -327,8 +292,7 @@ document.addEventListener("DOMContentLoaded", () => {
             return;
         }
 
-        cardContainer.innerHTML =
-            lista.map(criarCard).join("");
+        cardContainer.replaceChildren(...lista.map(criarCard));
 
         atualizarContador(lista.length);
     }
