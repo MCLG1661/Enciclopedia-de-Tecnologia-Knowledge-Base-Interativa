@@ -7,9 +7,9 @@
 ![JavaScript](https://img.shields.io/badge/JavaScript-ES6+-F7DF1E?logo=javascript&logoColor=black)
 ![JSON](https://img.shields.io/badge/Data-JSON-000000?logo=json&logoColor=white)
 ![Responsive](https://img.shields.io/badge/Design-Responsive-7952B3)
-![Alura](https://img.shields.io/badge/Alura-Imersão%20DEV%2010-0A3871)
-![Top 10](https://img.shields.io/badge/🏆_Imersão_DEV_10-TOP_10-gold)
-![Status](https://img.shields.io/badge/Status-Concluído-brightgreen)
+![Alura](https://img.shields.io/badge/Alura-Imers%C3%A3o%20DEV%2010-0A3871)
+![Top 10](https://img.shields.io/badge/%F0%9F%8F%86_Imers%C3%A3o_DEV_10-TOP_10-gold)
+![Status](https://img.shields.io/badge/Status-Conclu%C3%ADdo-brightgreen)
 
 A **Enciclopédia de Tecnologia** é uma aplicação web interativa desenvolvida para
 centralizar e facilitar a consulta de informações sobre linguagens de programação,
