@@ -2,14 +2,14 @@
 
 *Base de Conhecimento Interativa*
 
-![HTML5](https://img.shields.io/badge/HTML5-Frontend-E34F26?logo=html5&logoColor=white)
-![CSS3](https://img.shields.io/badge/CSS3-Responsive-1572B6?logo=css3&logoColor=white)
-![JavaScript](https://img.shields.io/badge/JavaScript-ES6+-F7DF1E?logo=javascript&logoColor=black)
-![JSON](https://img.shields.io/badge/Data-JSON-000000?logo=json&logoColor=white)
-![Responsive](https://img.shields.io/badge/Design-Responsive-7952B3)
-![Alura](https://img.shields.io/badge/Alura-Imers%C3%A3o%20DEV%2010-0A3871)
-![Top 10](https://img.shields.io/badge/%F0%9F%8F%86_Imers%C3%A3o_DEV_10-TOP_10-gold)
-![Status](https://img.shields.io/badge/Status-Conclu%C3%ADdo-brightgreen)
+![HTML5](docs/badges/badge-0bc2c10450e131229b3b.svg)
+![CSS3](docs/badges/badge-9ad50b3e5687fcfbd8de.svg)
+![JavaScript](docs/badges/badge-a381f99f44a9982c87bc.svg)
+![JSON](docs/badges/badge-07eddef5893161162087.svg)
+![Responsive](docs/badges/badge-76fea26d0464a0c135fa.svg)
+![Alura](docs/badges/badge-e78ada909e9032af0614.svg)
+![Top 10](docs/badges/badge-de3fef2145a8ba4a4f27.svg)
+![Status](docs/badges/badge-f425255b8a6a09cd9372.svg)
 
 A **Enciclopédia de Tecnologia** é uma aplicação web interativa desenvolvida para
 centralizar e facilitar a consulta de informações sobre linguagens de programação,
